@@ -12,6 +12,12 @@ Task: pages / and /about, each with a link to the other.
 from flask import Flask
 
 app = Flask(__name__)
+@app.route("/")
+def home():
+    return'''<h1>Home</h1><p>Welcome to Home Page!</p><a href="/about">Go to About Page </a>'''
+@app.route("/about")
+def about():
+    return'''<h1>About Page</h1><p>This is the About Page.</p><a href="/">Go to Home Page</a>'''
 
 
 # Type the two routes (home and about) from the guide here.
